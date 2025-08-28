@@ -1,0 +1,330 @@
+
+<div class="company-form-container">
+  
+  <div class="page-header">
+    <h2 class="page-title">{{ isEditMode ? 'Edit Company' : 'New Company' }}</h2>
+    <button type="button" class="btn btn-secondary" (click)="cancel()">
+      ← Back to List
+    </button>
+  </div>
+
+  <div *ngIf="loading" class="loading-container">
+    <div class="loading-spinner"></div>
+    <p>{{ isEditMode ? 'Loading company data...' : 'Saving company...' }}</p>
+  </div>
+
+  <div *ngIf="error" class="alert alert-danger">
+    {{ error }}
+  </div>
+
+ 
+  <form [formGroup]="companyForm" (ngSubmit)="onSubmit()" *ngIf="!loading">
+    
+   
+    <div class="form-section">
+      <div class="section-header">
+        <h3>Company Basic Information</h3>
+      </div>
+      <div class="section-body">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Company Name *</label>
+            <input 
+              type="text" 
+              class="form-control"
+              [class.is-invalid]="isFieldInvalid('companyName')"
+              formControlName="companyName"
+              placeholder="Enter company name">
+            <div *ngIf="isFieldInvalid('companyName')" class="invalid-feedback">
+              {{ getFieldError('companyName') }}
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email *</label>
+            <input 
+              type="email" 
+              class="form-control"
+              [class.is-invalid]="isFieldInvalid('email')"
+              formControlName="email"
+              placeholder="Enter company email">
+            <div *ngIf="isFieldInvalid('email')" class="invalid-feedback">
+              {{ getFieldError('email') }}
+            </div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Phone Number *</label>
+            <input 
+              type="text" 
+              class="form-control"
+              [class.is-invalid]="isFieldInvalid('phoneNumber')"
+              formControlName="phoneNumber"
+              placeholder="Enter phone number">
+            <div *ngIf="isFieldInvalid('phoneNumber')" class="invalid-feedback">
+              {{ getFieldError('phoneNumber') }}
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Address</label>
+          <textarea 
+            class="form-control" 
+            rows="3"
+            formControlName="address"
+            placeholder="Enter company address"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section" *ngIf="employees.length > 0">
+      <div class="section-header">
+        <h3> Employee Information</h3>
+        <button type="button" class="btn btn-primary btn-sm" (click)="addEmployee()">
+          + Add Employee
+        </button>
+      </div>
+      <div class="section-body">
+        <div formArrayName="empInfo">
+          <div *ngFor="let employee of employees.controls; let i = index" 
+               class="employee-card" 
+               [formGroupName]="i">
+            
+         
+            <div class="employee-header">
+              <h4>Employee #{{ i + 1 }}</h4>
+              <button 
+                type="button" 
+                class="btn btn-danger btn-sm"
+                (click)="removeEmployee(i)">
+                Remove
+              </button>
+            </div>
+
+           
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Employee Name *</label>
+                <input 
+                  type="text" 
+                  class="form-control"
+                  [class.is-invalid]="isEmployeeFieldInvalid(i, 'empName')"
+                  formControlName="empName"
+                  placeholder="Enter employee name">
+                <div *ngIf="isEmployeeFieldInvalid(i, 'empName')" class="invalid-feedback">
+                  {{ getEmployeeFieldError(i, 'empName') }}
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Designation *</label>
+                <select 
+                  class="form-control"
+                  [class.is-invalid]="isEmployeeFieldInvalid(i, 'designation')"
+                  formControlName="designation">
+                  <option value="">Select Designation</option>
+                  <option *ngFor="let designation of designations" [value]="designation.id">
+                    {{ designation.name }}
+                  </option>
+                </select>
+                <div *ngIf="isEmployeeFieldInvalid(i, 'designation')" class="invalid-feedback">
+                  {{ getEmployeeFieldError(i, 'designation') }}
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Join Date *</label>
+                <input 
+                  type="date" 
+                  class="form-control"
+                  [class.is-invalid]="isEmployeeFieldInvalid(i, 'joinDate')"
+                  formControlName="joinDate">
+                <div *ngIf="isEmployeeFieldInvalid(i, 'joinDate')" class="invalid-feedback">
+                  {{ getEmployeeFieldError(i, 'joinDate') }}
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email *</label>
+                <input 
+                  type="email" 
+                  class="form-control"
+                  [class.is-invalid]="isEmployeeFieldInvalid(i, 'email')"
+                  formControlName="email"
+                  placeholder="Enter employee email">
+                <div *ngIf="isEmployeeFieldInvalid(i, 'email')" class="invalid-feedback">
+                  {{ getEmployeeFieldError(i, 'email') }}
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Phone Number *</label>
+                <input 
+                  type="text" 
+                  class="form-control"
+                  [class.is-invalid]="isEmployeeFieldInvalid(i, 'phoneNumber')"
+                  formControlName="phoneNumber"
+                  placeholder="Enter phone number">
+                <div *ngIf="isEmployeeFieldInvalid(i, 'phoneNumber')" class="invalid-feedback">
+                  {{ getEmployeeFieldError(i, 'phoneNumber') }}
+                </div>
+              </div>
+            </div>
+
+          
+            <div class="subsection" *ngIf="getSkills(i).length > 0">
+              <div class="subsection-header">
+                <h5> Skills</h5>
+                <button type="button" class="btn btn-primary btn-sm" (click)="addSkill(i)">
+                  + Add Skill
+                </button>
+              </div>
+              <div formArrayName="skillInfo">
+                <div *ngFor="let skill of getSkills(i).controls; let j = index" 
+                     class="skill-item" 
+                     [formGroupName]="j">
+                  <div class="form-group" style="flex: 2;">
+                    <label class="form-label">Skill *</label>
+                    <select class="form-control" formControlName="skillName">
+                      <option value="">Select Skill</option>
+                      <option *ngFor="let skill of skills" [value]="skill.skillName">
+                        {{ skill.skillName }}
+                      </option>
+                    </select>
+                  </div>
+                  <div class="form-group" style="flex: 1;">
+                    <label class="form-label">Rating (1-5) *</label>
+                    <input 
+                      type="number" 
+                      class="form-control"
+                      formControlName="skillRating"
+                      min="1" 
+                      max="5"
+                      placeholder="1-5">
+                  </div>
+                  <button 
+                    type="button" 
+                    class="btn btn-danger btn-sm remove-btn"
+                    (click)="removeSkill(i, j)">
+                    Remove
+                  </button>
+                </div>
+              </div>
+            </div>
+
+         
+            <div *ngIf="getSkills(i).length === 0" class="no-skills">
+              <button type="button" class="btn btn-primary btn-sm" (click)="addSkill(i)">
+                + Add First Skill
+              </button>
+            </div>
+
+           
+            <div class="subsection" *ngIf="getEducation(i).length > 0">
+              <div class="subsection-header">
+                <h5>🎓 Education</h5>
+                <button type="button" class="btn btn-primary btn-sm" (click)="addEducation(i)">
+                  + Add Education
+                </button>
+              </div>
+              <div formArrayName="educationInfo">
+                <div *ngFor="let education of getEducation(i).controls; let k = index" 
+                     class="education-item" 
+                     [formGroupName]="k">
+                  <div class="form-group" style="flex: 2;">
+                    <label class="form-label">Institute Name *</label>
+                    <input 
+                      type="text" 
+                      class="form-control"
+                      formControlName="instituteName"
+                      placeholder="Enter institute name">
+                  </div>
+                  <div class="form-group" style="flex: 2;">
+                    <label class="form-label">Course Name *</label>
+                    <input 
+                      type="text" 
+                      class="form-control"
+                      formControlName="courseName"
+                      placeholder="Enter course name">
+                  </div>
+                  <div class="form-group" style="flex: 1;">
+                    <label class="form-label">Completed Year *</label>
+                    <input 
+                      type="text" 
+                      class="form-control"
+                      formControlName="completedYear"
+                      placeholder="Mar 2021">
+                  </div>
+                  <button 
+                    type="button" 
+                    class="btn btn-danger btn-sm remove-btn"
+                    (click)="removeEducation(i, k)">
+                    Remove
+                  </button>
+                </div>
+              </div>
+            </div>
+
+           
+            <div *ngIf="getEducation(i).length === 0" class="no-education">
+              <button type="button" class="btn btn-primary btn-sm" (click)="addEducation(i)">
+                + Add First Education
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="form-section" *ngIf="employees.length === 0">
+      <div class="section-header">
+        <h3>Employee Information</h3>
+      </div>
+      <div class="section-body text-center">
+        <p>No employees added yet. Company can be saved without employees.</p>
+        <button type="button" class="btn btn-primary" (click)="addEmployee()">
+          + Add First Employee
+        </button>
+      </div>
+    </div>
+
+    
+    <div class="form-actions">
+      
+      <div class="debug-info" style="background: #f8f9fa; padding: 15px; border-radius: 5px; margin-bottom: 20px;">
+        <h5>Debug Info:</h5>
+        <p><strong>Form Status:</strong> {{ companyForm.valid ? ' Valid' : 'Invalid' }}</p>
+        <p><strong>Company Name:</strong> {{ companyForm.get('companyName')?.value || 'Not filled' }}</p>
+        <p><strong>Email:</strong> {{ companyForm.get('email')?.value || 'Not filled' }}</p>
+        <p><strong>Phone:</strong> {{ companyForm.get('phoneNumber')?.value || 'Not filled' }}</p>
+        <p><strong>Employees:</strong> {{ employees.length }} employees</p>
+        <p><strong>Loading:</strong> {{ loading ? 'Yes' : 'No' }}</p>
+        
+      
+        <button type="button" class="btn btn-warning btn-sm" (click)="clearAllEmployees()" *ngIf="employees.length > 0">
+          Clear All Employees (Debug)
+        </button>
+        
+        <div *ngIf="error" style="color: red; font-weight: bold; margin-top: 10px;">
+          <strong>Error:</strong> {{ error }}
+        </div>
+      </div>
+
+      <button 
+        type="submit" 
+        class="btn btn-primary btn-lg"
+        [disabled]="loading">
+        <span *ngIf="loading">Saving...</span>
+        <span *ngIf="!loading"> {{ isEditMode ? 'Update Company' : 'Save Company' }}</span>
+      </button>
+      <button 
+        type="button" 
+        class="btn btn-secondary btn-lg"
+        (click)="cancel()">
+        Cancel
+      </button>
+    </div>
+
+  </form>
+</div>

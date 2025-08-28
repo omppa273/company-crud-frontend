@@ -1,0 +1,85 @@
+
+<div class="company-list-container">
+
+  <div class="page-header">
+    <h2 class="page-title">Company List</h2>
+    <a routerLink="/new-company" class="btn btn-primary">
+      <i class="icon"></i>
+      Add New Company
+    </a>
+  </div>
+
+  
+  <div *ngIf="loading" class="loading-container">
+    <div class="loading-spinner"></div>
+    <p>Loading companies...</p>
+  </div>
+
+  
+  <div *ngIf="error && !loading" class="alert alert-danger">
+    {{ error }}
+    <button class="btn btn-secondary" (click)="loadCompanies()" style="margin-left: 15px;">
+      Retry
+    </button>
+  </div>
+
+ 
+  <div *ngIf="!loading && !error && companies.length === 0" class="empty-state">
+    <div class="empty-icon"></div>
+    <h3>No companies found</h3>
+    <p>Start by creating your first company</p>
+    <a routerLink="/new-company" class="btn btn-primary">Create Company</a>
+  </div>
+
+  
+  <div *ngIf="!loading && !error && companies.length > 0" class="card">
+    <div class="card-body">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Company Name</th>
+            <th>Email</th>
+            <th>Phone Number</th>
+            <th>Created At</th>
+            <th class="text-center">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let company of companies; trackBy: trackByCompanyId">
+            <td class="company-name">
+              <strong>{{ company.companyName }}</strong>
+            </td>
+            <td class="company-email">
+              <a href="mailto:{{ company.email }}">{{ company.email }}</a>
+            </td>
+            <td class="company-phone">
+              <a href="tel:{{ company.phoneNumber }}">{{ company.phoneNumber }}</a>
+            </td>
+            <td class="company-date">
+              {{ formatDate(company.createdAt || '') }}
+            </td>
+            <td class="actions text-center">
+              <a 
+                [routerLink]="['/edit-company', company.id]" 
+                class="btn btn-warning btn-sm"
+                title="Edit Company">
+                Edit
+              </a>
+              <button 
+                (click)="deleteCompany(company.id!, company.companyName)" 
+                class="btn btn-danger btn-sm"
+                title="Delete Company">
+                Delete
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Companies Count -->
+  <div *ngIf="companies.length > 0" class="companies-count">
+    Total Companies: {{ companies.length }}
+  </div>
+</div>
