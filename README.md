@@ -1,27 +1,141 @@
-# CompanyCrudFrontend
+# Company CRUD Frontend
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.1.0.
+A modern Angular application for managing company data with dark/light theme support and optimized performance through lazy loading.
 
-## Development server
+## Features
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+- **Company Management**
+  - List companies
+  - Add new companies
+  - Edit existing companies
+  - Delete companies
 
-## Code scaffolding
+- **Theme Support**
+  - Toggle between dark and light modes
+  - Persistent theme preference
+  - Responsive design
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+- **Performance Optimizations**
+  - Lazy loaded modules
+  - Preloading strategies
+  - Optimized bundle sizes
 
-## Build
+## Technical Stack
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+- Angular CLI version 18.1.0
+- TypeScript
+- CSS with CSS Variables for theming
+- Webpack Bundle Analyzer
 
-## Running unit tests
+## Getting Started
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+### Prerequisites
 
-## Running end-to-end tests
+- Node.js (v18 or higher)
+- npm (v9 or higher)
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+### Installation
 
-## Further help
+```bash
+npm install
+```
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+### Development Server
+
+```bash
+ng serve
+```
+Navigate to `http://localhost:4200/`
+
+### Production Build
+
+```bash
+ng build --stats-json
+```
+
+### Analyze Bundle Size
+
+```bash
+npx webpack-bundle-analyzer dist/company-crud-frontend/stats.json
+```
+
+## Project Structure
+
+```
+src/
+├── app/
+│   ├── features/
+│   │   └── company/
+│   │       ├── company.module.ts
+│   │       └── components/
+│   ├── components/
+│   │   ├── company-form/
+│   │   ├── company-list/
+│   │   └── sidebar/
+│   └── services/
+│       ├── company.service.ts
+│       ├── master-data.service.ts
+│       └── theme.service.ts
+└── styles.css
+```
+
+## Development
+
+### Code Scaffolding
+
+```bash
+ng generate component components/new-component
+ng generate service services/new-service
+ng generate module features/new-feature --route features/new-feature --module app
+```
+
+### Running Tests
+
+Unit Tests:
+```bash
+ng test
+```
+
+End-to-End Tests:
+```bash
+ng e2e
+```
+
+## Build Configurations
+
+### Development
+```bash
+ng build --configuration=development
+```
+
+### Production
+```bash
+ng build --configuration=production
+```
+
+## Performance Monitoring
+
+- Bundle analysis enabled in production builds
+- Lazy loading implemented for feature modules
+- Preloading strategies configured for optimal UX
+
+## Browser Support
+
+- Chrome (latest)
+- Firefox (latest)
+- Edge (latest)
+- Safari (latest)
+
+## Contributing
+
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add some amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## Further Help
+
+- [Angular Documentation](https://angular.dev/)
+- [Angular CLI Documentation](https://angular.dev/tools/cli)
+- [TypeScript Documentation](https://www.typescriptlang.org/docs/)
