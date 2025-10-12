@@ -1,26 +1,11 @@
-
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
+import { ThemeService } from '../../services/theme.service';
 
 @Component({
   selector: 'app-sidebar',
-  standalone: true,
-  imports: [CommonModule, RouterModule],
   templateUrl: './sidebar.component.html',
-  styleUrl: './sidebar.component.css'
+  styleUrls: ['./sidebar.component.css']
 })
 export class SidebarComponent {
-  menuItems = [
-    {
-      label: 'Company List',
-      route: '/companies',
-      icon: '📋'
-    },
-    {
-      label: 'New Company',
-      route: '/new-company',
-      icon: '➕'
-    }
-  ];
+  constructor(public themeService: ThemeService) {}
 }

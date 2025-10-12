@@ -24,3 +24,14 @@
     <p>&copy; 2025 Company CRUD</p>
   </div>
 </div>
+
+<div class="theme-toggle">
+  <button (click)="themeService.toggleTheme()">
+    <ng-container *ngIf="themeService.isDarkMode$ | async; else lightMode">
+      ☀️ Light Mode
+    </ng-container>
+    <ng-template #lightMode>
+      🌙 Dark Mode
+    </ng-template>
+  </button>
+</div>
