@@ -1,12 +1,25 @@
 // src/app/app.component.ts
 import { Component } from '@angular/core';
-import { ThemeService } from './services/theme.service';
+import { Router, Event, NavigationStart, NavigationEnd } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  templateUrl: './app.component.html',
-  styleUrls: ['./app.component.css']
+  template: `
+    <div class="loading-indicator" *ngIf="loading">Loading...</div>
+    <router-outlet></router-outlet>
+  `
 })
 export class AppComponent {
-  constructor(public themeService: ThemeService) {}
+  loading = false;
+
+  constructor(private router: Router) {
+    this.router.events.subscribe((event: Event) => {
+      if (event instanceof NavigationStart) {
+        this.loading = true;
+      }
+      if (event instanceof NavigationEnd) {
+        this.loading = false;
+      }
+    });
+  }
 }
