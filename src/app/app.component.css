@@ -1,33 +1,96 @@
+/* app.component.css
+   - Improved responsive layout
+   - Fixes 100vh overflow issues by using min-height and allowing inner flex children to scroll
+   - Sticky header for better UX on long pages
+   - Responsive paddings and font sizes
+*/
 
+:root {
+  --app-bg: #f8f9fa;
+  --surface: #ffffff;
+  --muted-border: #e9ecef;
+  --heading: #2c3e50;
+  --shadow: 0 2px 4px rgba(0,0,0,0.08);
+}
+
+/* Root layout — avoid forcing exact 100vh which can create overflow on mobile chrome */
 .app-container {
   display: flex;
-  height: 100vh;
+  min-height: 100vh;               /* use min-height so content can grow naturally */
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--app-bg);
+  color: inherit;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
+/* Main content column should be allowed to shrink (min-height:0) so its children can scroll */
 .main-content {
-  flex: 1;
+  flex: 1 1 auto;
   display: flex;
   flex-direction: column;
-  background-color: #f8f9fa;
+  min-height: 0;                   /* critical for inner overflow to work correctly in flex layouts */
+  background-color: transparent;
 }
 
+/* Header becomes sticky so toolbar remains visible while content scrolls */
 .main-header {
-  background-color: white;
-  padding: 20px 30px;
-  border-bottom: 1px solid #e9ecef;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  background-color: var(--surface);
+  padding: clamp(12px, 2vw, 20px) 30px; /* responsive padding */
+  border-bottom: 1px solid var(--muted-border);
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
 }
 
+/* Heading responsive sizing */
 .main-header h1 {
   margin: 0;
-  color: #2c3e50;
-  font-size: 1.8em;
+  color: var(--heading);
+  font-size: clamp(1.2rem, 1.6rem + 0.6vw, 1.8rem);
   font-weight: 600;
+  line-height: 1.1;
 }
 
+/* Content area — allow internal scrolling independently of viewport */
 .content-area {
-  flex: 1;
-  padding: 30px;
-  overflow-y: auto;
+  flex: 1 1 auto;                  /* take remaining space */
+  padding: clamp(16px, 3vw, 30px);
+  overflow: auto;                  /* allow the content block to scroll */
+  -webkit-overflow-scrolling: touch;
+  min-height: 0;                   /* ensure it can shrink within flex parent */
+  background-color: transparent;
+}
+
+/* Small screens: ensure comfortable spacing and stacked layout if there are sidebars */
+@media (max-width: 760px) {
+  .app-container {
+    flex-direction: column;        /* stack for narrow viewports if a sidebar exists */
+  }
+
+  .main-header {
+    padding: 12px 16px;
+  }
+
+  .content-area {
+    padding: 16px;
+  }
+}
+
+/* Optional utility: small subtle divider used within header/content */
+.app-divider {
+  height: 1px;
+  background: var(--muted-border);
+  margin: 12px 0;
+}
+
+/* Focus styles for keyboard users inside header (improve accessibility) */
+.main-header :is(button, a) {
+  border-radius: 6px;
+  outline: none;
+}
+.main-header :is(button, a):focus {
+  box-shadow: 0 0 0 3px rgba(13,110,253,0.12);
+  outline: 2px solid rgba(13,110,253,0.18);
 }
