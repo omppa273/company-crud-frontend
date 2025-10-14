@@ -1,5 +1,8 @@
+/* =========================
+   Theme tokens (primary source)
+   ========================= */
 :root{
-  /* Theme tokens — change these to style the whole UI */
+  /* Primary tokens — change these to style the whole UI */
   --bg: #f8f9fa;
   --surface: #ffffff;
   --muted: #6c757d;
@@ -21,6 +24,12 @@
   --txt-lg: 1.125rem;
   --transition: 180ms cubic-bezier(.2,.9,.3,1);
   --glass: rgba(255,255,255,0.6);
+
+  /* Aliases for compatibility with older/main branch variables */
+  --background-color: var(--bg);
+  --text-color: var(--text);
+  --card-background: var(--surface);
+  --border-color: var(--border);
 }
 
 /* Dark mode (optional): add class "dark" on <html> or use prefers-color-scheme */
@@ -36,7 +45,27 @@
     --border: rgba(255,255,255,0.06);
     --shadow: 0 8px 30px rgba(2,6,23,0.6);
     --glass: rgba(255,255,255,0.02);
+
+    /* update aliases for compatibility */
+    --background-color: var(--bg);
+    --text-color: var(--text);
+    --card-background: var(--surface);
+    --border-color: var(--border);
   }
+}
+
+/* Optional .dark-theme class compatibility (from `main` branch) */
+.dark-theme {
+  --bg: #1a1a1a;
+  --text: #ffffff;
+  --surface: #2d2d2d;
+  --border: #404040;
+
+  /* aliases */
+  --background-color: var(--bg);
+  --text-color: var(--text);
+  --card-background: var(--surface);
+  --border-color: var(--border);
 }
 
 /* Accessibility: prefer reduced motion */
@@ -44,7 +73,9 @@
   :root { --transition: 1ms linear; }
 }
 
-/* Global reset and sensible defaults */
+/* =========================
+   Global reset & base
+   ========================= */
 *,
 *::before,
 *::after {
@@ -69,16 +100,23 @@ body {
   color: var(--text);
   -webkit-font-smoothing: antialiased;
   min-height: 100vh;
+
+  /* Compatibility with older variable names */
+  background-color: var(--background-color);
+  color: var(--text-color);
+  transition: all var(--transition);
 }
 
-/* Layout helpers */
+/* Container helper */
 .container {
   max-width: 1100px;
   margin: 0 auto;
   padding: calc(var(--gap) * 0.8);
 }
 
-/* Buttons — consistent, accessible */
+/* =========================
+   Buttons
+   ========================= */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -95,6 +133,7 @@ body {
   transition: transform var(--transition), box-shadow var(--transition), background-color var(--transition), border-color var(--transition);
   background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0));
   box-shadow: 0 2px 8px rgba(11,20,30,0.04);
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* Primary */
@@ -107,17 +146,17 @@ body {
 .btn-primary:hover { transform: translateY(-2px); filter: brightness(0.98); }
 .btn-primary:active { transform: translateY(0); }
 
-/* Success / Danger / Secondary / Warning */
+/* Other variants */
 .btn-success { background: linear-gradient(180deg, var(--success), #218838); color: white; }
-.btn-danger { background: linear-gradient(180deg, var(--danger), #b02a37); color: white; }
+.btn-danger  { background: linear-gradient(180deg, var(--danger), #b02a37); color: white; }
 .btn-secondary { background: var(--surface); color: var(--muted); border: 1px solid var(--border); }
 .btn-warning { background: linear-gradient(180deg, var(--warning), #e0a800); color: #212529; }
 
-/* Small and large modifiers */
+/* Size modifiers */
 .btn-sm { padding: 0.35rem 0.6rem; font-size: 0.85rem; border-radius: 6px; }
 .btn-lg { padding: 0.9rem 1.1rem; font-size: 1.05rem; border-radius: 12px; }
 
-/* Keyboard focus & accessibility */
+/* Accessibility focus */
 .btn:focus,
 .form-control:focus,
 a:focus {
@@ -126,7 +165,9 @@ a:focus {
   box-shadow: 0 6px 18px rgba(11,20,30,0.06);
 }
 
-/* Form styles */
+/* =========================
+   Forms
+   ========================= */
 .form-group { margin-bottom: 1rem; }
 .form-label { display:block; margin-bottom: 0.5rem; font-weight: 600; color: var(--muted); font-size: 0.95rem; }
 .form-control {
@@ -153,13 +194,24 @@ a:focus {
 }
 .invalid-feedback { color: var(--danger); font-size: 0.85rem; margin-top: 0.35rem; }
 
-/* Card */
+/* Responsive form row */
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.75rem;
+  align-items: start;
+}
+
+/* =========================
+   Cards
+   ========================= */
 .card {
-  background: var(--surface);
+  background: var(--card-background);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   overflow: hidden;
   border: 1px solid var(--border);
+  margin-bottom: 20px;
 }
 .card-header {
   padding: 1.15rem 1.25rem;
@@ -171,7 +223,9 @@ a:focus {
 .card-body { padding: 1.25rem; }
 .card-title { font-size: var(--txt-lg); margin-bottom: 0.5rem; color: var(--text); }
 
-/* Alerts */
+/* =========================
+   Alerts
+   ========================= */
 .alert {
   padding: 0.85rem 1rem;
   border-radius: 8px;
@@ -182,7 +236,9 @@ a:focus {
 .alert-danger  { background: color-mix(in srgb, var(--danger) 10%, transparent); border-color: rgba(220,53,69,0.12); color: #5a1220; }
 .alert-info    { background: color-mix(in srgb, var(--primary) 10%, transparent); border-color: rgba(13,110,253,0.12); color: #053061; }
 
-/* Table */
+/* =========================
+   Table
+   ========================= */
 .table {
   width: 100%;
   border-collapse: collapse;
@@ -206,7 +262,9 @@ a:focus {
 .table tbody tr:hover { background: color-mix(in srgb, var(--primary) 6%, transparent); transform: translateY(0); }
 .table tbody tr:nth-child(odd) { background: transparent; }
 
-/* Utilities */
+/* =========================
+   Utilities & helpers
+   ========================= */
 .text-center { text-align: center; }
 .text-right { text-align: right; }
 .mt-2 { margin-top: 0.5rem; } .mb-2 { margin-bottom: 0.5rem; }
@@ -226,10 +284,10 @@ a:focus {
 /* Micro-interactions for icons inside buttons */
 .btn svg { width: 1rem; height: 1rem; display: inline-block; vertical-align: middle; }
 
-/* Nice focus rings for keyboard users on interactive list items */
+/* Focus rings for keyboard users */
 [role="button"]:focus, button:focus { outline: none; }
 
-/* Tiny helpers for disabled state */
+/* Disabled state */
 .is-disabled, .btn:disabled {
   opacity: 0.55;
   pointer-events: none;
@@ -237,15 +295,7 @@ a:focus {
   box-shadow: none;
 }
 
-/* Form layout helper */
-.form-row {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 0.75rem;
-  align-items: start;
-}
-
-/* Nice subtle divider */
+/* Subtle divider */
 .divider {
   height: 1px;
   background: var(--border);
